@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Personal Training</title>
+    <style>
+        :root {
+            --color-bg: #f0f4ff; /* Light blue background */
+            --color-text: #374151; /* Dark text color */
+            --color-accent: #007BFF; /* Primary blue color */
+            --color-card-bg: #1b263b; /* Dark card background */
+            --color-card-shadow: rgba(0, 123, 255, 0.3);
+            --border-radius: 0.75rem;
+            --transition-speed: 0.3s;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--color-accent);
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 40px;
+            color: #f1faee;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #a8dadc;
+        }
+
+        .trainers-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .trainer-card {
+            background-color: var(--color-card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 15px var(--color-card-shadow);
+            transition: transform 0.2s;
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .trainer-card img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .trainer-card h3 {
+            margin: 10px 0 5px;
+            color: #f1faee;
+        }
+
+        .trainer-card p {
+            font-size: 14px;
+            color: #ced4da;
+        }
+
+        .add-button {
+            background-color: white; /* Change button color to white */
+            color: var(--color-accent); /* Change text color to blue */
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .add-button:hover {
+            background-color: var(--color-accent); /* Change hover color */
+            color: white; /* Change text color on hover */
+        }
+
+        .self-add-section {
+            background-color: #003566;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 4px solid #00b4d8;
+        }
+
+        .self-add-section h2 {
+            font-size: 28px;
+            color: #f1faee;
+            margin-bottom: 20px;
+        }
+
+        .self-add-section input {
+            padding: 10px;
+            width: 80%;
+            max-width: 400px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        .self-add-section .submit-button {
+            margin-top: 10px;
+            background-color: #00b4d8;
+            color: black;
+            font-weight: bold;
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .self-add-section .submit-button:hover {
+            background-color: #0077b6;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Expert Personal Training</h1>
+    <p>Certified Trainers | Tailored Programs | Proven Results</p>
+</header>
+
+<section class="trainers-section" id="trainersSection">
+    <!-- Trainer 1 -->
+    <div class="trainer-card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.qWZf_m0wZpgKUkuFjoEcVgHaHa?rs=1&pid=ImgDetMain" alt="Trainer 1">
+        <h3>Koushik Lee</h3>
+        <p>🏋️‍♂️ Strength & Conditioning</p>
+        <p>🎓 Certified ACE Trainer</p>
+        <button class="add-button">Add as Trainer</button>
+    </div>
+
+    <!-- Trainer 2 -->
+    <div class="trainer-card">
+        <img src="https://www.yogkulam.org/images/500-hour-yoga-ttc.jpg" alt="Trainer 2">
+        <h3>Emily Davis</h3>
+        <p>🧘 Yoga & Flexibility</p>
+        <p>🎓 Certified Yoga Alliance Instructor</p>
+        <button class="add-button">Add as Trainer</button>
+    </div>
+
+    <!-- Trainer 3 -->
+    <div class="trainer-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdTQTJFYs4fkhIn7WmZ_KRpIcFkou2UfYMRQ&s" alt="Trainer 3">
+        <h3>Michael Lee</h3>
+        <p>🥊 HIIT & Cardio</p>
+        <p>🎓 NASM Certified Personal Trainer</p>
+        <button class="add-button">Add as Trainer</button>
+    </div>
+
+    <!-- Trainer 4 -->
+    <div class="trainer-card">
+        <img src="https://static.wixstatic.com/media/5a314c_32a3e6cceb06405bb3adac4d8fe259c6~mv2.jpg/v1/fill/w_640,h_640,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5a314c_32a3e6cceb06405bb3adac4d8fe259c6~mv2.jpg" alt="Trainer 4">
+        <h3>Sophia Martinez</h3>
+        <p>💪 Weight Loss Specialist</p>
+        <p>🎓 ISSA Certified Trainer</p>
+        <button class="add-button">Add as Trainer</button>
+    </div>
+</section>
+
+<!-- Add Yourself Section -->
+<section class="self-add-section">
+    <h2>Add Yourself as a Trainer</h2>
+    <input type="text" id="nameInput" placeholder="Your Name"><br>
+    <input type="text" id="specialInput" placeholder="Specialization (e.g. Yoga, HIIT)"><br>
+    <input type="text" id="certInput" placeholder="Certification (e.g. ACE, NASM)"><br>
+    <button class="submit-button" onclick="addTrainer()">Submit Application</button>
+</section>
+
+<script>
+    function addTrainer() {
+        const name = document.getElementById('nameInput').value.trim();
+        const spec = document.getElementById('specialInput').value.trim();
+        const cert = document.getElementById('certInput').value.trim();
+
+        if (!name || !spec || !cert) {
+            alert("Please fill in all fields!");
+            return;
+        }
+
+        const newCard = document.createElement('div');
+        newCard.className = 'trainer-card';
+        newCard.innerHTML = `
+            <img src="https://via.placeholder.com/200x200.png?text=New+Trainer" alt="New Trainer">
+            <h3>${name}</h3>
+            <p>💼 ${spec}</p>
+            <p>🎓 ${cert}</p>
+            <button class="add-button">Add as Trainer</button>
+        `;
+
+        const section = document.getElementById('trainersSection');
+        section.insertBefore(newCard, section.firstChild);
+
+        // Clear inputs
+        document.getElementById('nameInput').value = '';
+        document.getElementById('specialInput').value = '';
+        document.getElementById('certInput').value = '';
+
+        alert("Trainer added successfully!");
+    }
+</script>
+
+</body>
+</html>

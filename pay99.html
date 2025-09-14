@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteFit Gym - Complete Your Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap');
+
+        :root {
+            --color-bg: #ffffff;
+            --color-text: #374151;
+            --color-text-muted: #6b7280;
+
+            /* Blue Theme Colors */
+            --color-accent: #1A202C; /* Darker blue for headings */
+            --color-accent-light: #3182CE; /* Standard blue for links */
+            --color-accent-dark: #2C5282; /* Deeper blue for accents */
+            --color-accent-hover: #2B6CB0; /* Hover state for links */
+
+            --color-primary-button-bg: #4299E1; /* Main button blue */
+            --color-primary-button-hover: #3182CE; /* Darker blue on button hover */
+
+            --color-card-bg: #f9fafb;
+            --color-card-shadow: rgba(0, 0, 0, 0.05);
+            --border-radius: 0.75rem;
+            --transition-speed: 0.3s;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --max-container-width: 1200px;
+
+            /* Payment specific colors */
+            --color-input-border: #d1d5db;
+            --color-input-focus: #4299E1; /* Matches primary button blue */
+            --color-error: #ef4444;
+            --color-success: #22c55e;
+            --color-tab-inactive: #e5e7eb;
+            --color-tab-active: var(--color-primary-button-bg);
+            --color-tab-active-text: white;
+            --color-summary-bg: #EBF8FF; /* Light blue background for summary */
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            /* Adjusted gradient to fit blue theme */
+            background: linear-gradient(135deg, rgba(49, 130, 206, 0.1), rgba(66, 153, 225, 0.15)), var(--color-bg);
+            font-family: var(--font-body);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        a {
+            color: var(--color-accent-light);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        a:hover,
+        a:focus {
+            color: var(--color-accent-hover);
+            outline: none;
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--color-card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px var(--color-card-shadow);
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+            user-select: none;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .payment-summary {
+            background-color: var(--color-summary-bg); /* Light blue for summary */
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-heading);
+        }
+
+        .payment-summary .label {
+            font-weight: 600;
+            color: var(--color-accent-dark); /* Deeper blue label */
+            font-size: 1.15rem;
+        }
+
+        .payment-summary .amount {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--color-primary-button-bg); /* Matches primary button */
+        }
+
+        .payment-methods {
+            margin-bottom: 2rem;
+        }
+
+        .payment-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-tab-button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            background-color: var(--color-tab-inactive);
+            color: var(--color-text-muted);
+            font-family: var(--font-body);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            font-size: 0.95rem;
+        }
+
+        .payment-tab-button.active {
+            background-color: var(--color-tab-active);
+            color: var(--color-tab-active-text);
+        }
+
+        .payment-tab-content {
+            border: 1px solid var(--color-input-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            background-color: var(--color-bg);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-text);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--color-input-border);
+            border-radius: 0.5rem;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--color-text);
+            transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-input-focus);
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2); /* Shadow matches new blue */
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row > .form-group {
+            flex: 1;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: var(--color-primary-button-bg);
+            color: white;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(66, 153, 225, 0.3); /* Shadow matches new blue */
+            cursor: pointer;
+            transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+            user-select: none;
+            margin-top: 1rem;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
+            background-color: var(--color-primary-button-hover);
+            outline: none;
+            transform: scale(1.02);
+            box-shadow: 0 7px 20px rgba(49, 130, 206, 0.5); /* Shadow matches new blue */
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .other-payment-options {
+            padding: 2rem;
+            border: 1px solid var(--color-input-border);
+            border-radius: var(--border-radius);
+            background-color: var(--color-bg);
+            text-align: center;
+        }
+
+        .other-payment-options button {
+            background: none;
+            border: 1px solid var(--color-input-border);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--color-text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            margin-bottom: 0.75rem;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        .other-payment-options button:last-child {
+            margin-bottom: 0;
+        }
+
+        .other-payment-options button:hover {
+            background-color: var(--color-card-bg);
+            border-color: var(--color-accent-light);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .other-payment-options button i {
+            font-size: 1.2rem;
+        }
+
+        .payment-message {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: none; /* Hidden by default */
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .payment-message.success {
+            background-color: rgba(34, 197, 94, 0.1);
+            color: var(--color-success);
+        }
+
+        .payment-message.error {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--color-error);
+        }
+
+        /* Footer - optional, but good for consistency */
+        footer {
+            background: #f3f4f6;
+            padding: 1.5rem 1.5rem;
+            user-select: none;
+            margin-top: 2rem;
+            width: 100%;
+            max-width: var(--max-container-width);
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 8px var(--color-card-shadow);
+        }
+        .footer-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            text-align: center;
+        }
+        @media (min-width: 640px) {
+            .footer-container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+        .contact-info {
+            color: #4b5563;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        .contact-info a {
+            font-weight: 600;
+            color: var(--color-accent-light);
+        }
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-icons a {
+            color: var(--color-accent-light);
+            font-size: 1.5rem;
+        }
+        .social-icons svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 1.8;
+            stroke: currentColor;
+            fill: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Complete Your Membership Payment</h1>
+        <p class="subtitle">Securely process your EliteFit Gym membership for an amazing fitness journey.</p>
+
+        <div class="payment-summary">
+            <span class="label">Total Amount Due:</span>
+            <span class="amount">$99</span> <!-- Price changed to $99 -->
+        </div>
+
+        <div class="payment-methods">
+            <div class="payment-tabs">
+                <button class="payment-tab-button active" data-tab="card">Credit/Debit Card</button>
+                <button class="payment-tab-button" data-tab="other">Other Methods</button>
+            </div>
+
+            <div id="card-payment-content" class="payment-tab-content">
+                <form id="card-payment-form">
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="•••• •••• •••• ••••" required maxlength="19" pattern="[0-9 ]{13,19}">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiryDate">Expiry Date (MM/YY)</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY" required maxlength="5" pattern="(0[1-9]|1[0-2])\/\d{2}">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="•••" required maxlength="4" pattern="\d{3,4}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardName">Name on Card</label>
+                        <input type="text" id="cardName" placeholder="John Doe" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Pay $99 Now</button> <!-- Price changed to $99 -->
+                </form>
+            </div>
+
+            <div id="other-payment-content" class="other-payment-options" style="display: none;">
+                <p class="subtitle" style="margin-bottom: 1.5rem; text-align: center;">Choose your preferred method</p>
+                <button onclick="alert('Redirecting to PayPal...')">
+                    <i class="fab fa-paypal"></i> Pay with PayPal
+                </button>
+                <button onclick="alert('Redirecting to Google Pay...')">
+                    <i class="fab fa-google-pay"></i> Pay with Google Pay
+                </button>
+                <button onclick="alert('Redirecting to Apple Pay...')">
+                    <i class="fab fa-apple-pay"></i> Pay with Apple Pay
+                </button>
+                <button onclick="alert('Redirecting to Stripe Checkout...')">
+                    <i class="fas fa-credit-card"></i> Pay Securely with Stripe
+                </button>
+            </div>
+        </div>
+
+        <div id="payment-message" class="payment-message"></div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="contact-info">
+                <span>© 2025 EliteFit Gym. All rights reserved.</span>
+                <a href="mailto:info@elitefit.com">info@elitefit.com</a>
+                <span>+1 (123) 456-7890</span>
+            </div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-twitter"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c11 3 21-10 21-17a4.48 4.48 0 0 0-1.3-3.04z"></path></svg></a>
+                <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.payment-tab-button');
+            const cardContent = document.getElementById('card-payment-content');
+            const otherContent = document.getElementById('other-payment-content');
+            const paymentMessage = document.getElementById('payment-message');
+            const cardPaymentForm = document.getElementById('card-payment-form');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to the clicked button
+                    button.classList.add('active');
+
+                    // Hide all tab contents
+                    cardContent.style.display = 'none';
+                    otherContent.style.display = 'none';
+                    paymentMessage.style.display = 'none'; // Hide messages on tab switch
+
+                    // Show the relevant tab content
+                    const tab = button.dataset.tab;
+                    if (tab === 'card') {
+                        cardContent.style.display = 'block';
+                    } else if (tab === 'other') {
+                        otherContent.style.display = 'block';
+                    }
+                });
+            });
+
+            // Basic form validation and simulation for Credit Card
+            cardPaymentForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent actual form submission
+
+                paymentMessage.style.display = 'none';
+                paymentMessage.classList.remove('success', 'error');
+
+                const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, ''); // Remove spaces
+                const expiryDate = document.getElementById('expiryDate').value;
+                const cvv = document.getElementById('cvv').value;
+                const cardName = document.getElementById('cardName').value;
+
+                // Simple validation checks (you'd need more robust server-side validation)
+                if (cardNumber.length < 13 || cardNumber.length > 19 || !/^\d+$/.test(cardNumber)) {
+                    showMessage('Invalid Card Number. Please enter 13-19 digits.', 'error');
+                    return;
+                }
+                if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiryDate)) {
+                    showMessage('Invalid Expiry Date. Use MM/YY format.', 'error');
+                    return;
+                }
+                const [month, year] = expiryDate.split('/');
+                const currentYear = new Date().getFullYear() % 100; // Get last two digits of current year
+                const currentMonth = new Date().getMonth() + 1; // Month is 0-indexed
+
+                if (parseInt(year) < currentYear || (parseInt(year) === currentYear && parseInt(month) < currentMonth)) {
+                    showMessage('Card has expired.', 'error');
+                    return;
+                }
+
+                if (!/^\d{3,4}$/.test(cvv)) {
+                    showMessage('Invalid CVV. Must be 3 or 4 digits.', 'error');
+                    return;
+                }
+                if (cardName.trim() === '') {
+                    showMessage('Name on card cannot be empty.', 'error');
+                    return;
+                }
+
+                // Simulate payment processing
+                showMessage('Processing payment...', 'success'); // Show a temporary message
+                setTimeout(() => {
+                    // In a real application, you'd send this data to a payment gateway
+                    // For this example, we'll simulate a success or failure randomly
+                    const success = Math.random() > 0.1; // 90% chance of success
+
+                    if (success) {
+                        showMessage('Payment Successful! Your membership is now active.', 'success');
+                        cardPaymentForm.reset(); // Clear the form
+                    } else {
+                        showMessage('Payment Failed. Please check your details or try another method.', 'error');
+                    }
+                }, 2000); // Simulate 2-second processing time
+            });
+
+            function showMessage(msg, type) {
+                paymentMessage.textContent = msg;
+                paymentMessage.classList.add(type);
+                paymentMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

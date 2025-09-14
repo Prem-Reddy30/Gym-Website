@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ElightFit Gym Sign Up</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap');
+
+    :root {
+      --bg-color: #1e293b;
+      --accent: #3b82f6;
+      --accent-dark: #1e3a8a;
+      --input-bg: #334155;
+      --input-focus: #1e293b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --error: #ef4444;
+      --border-radius: 0.75rem;
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: url('https://images.unsplash.com/photo-1598970434795-0c54fe7c0642?ixlib=rb-4.0.3&auto=format&fit=crop&w=1471&q=80') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-color: rgba(30, 41, 59, 0.75);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(30, 41, 59, 0.85);
+      padding: 2rem 2.5rem 3rem;
+      border-radius: var(--border-radius);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      max-width: 480px;
+      width: 100%;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      color: var(--accent);
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 1.1rem 1rem 0.4rem;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 2px solid transparent;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      transition: 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      background: var(--input-focus);
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 6px var(--accent);
+    }
+
+    label {
+      position: absolute;
+      top: 1.1rem;
+      left: 1rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      background: rgba(30, 41, 59, 0.85);
+      padding: 0 0.3rem;
+    }
+
+    input:focus + label,
+    input:not(:placeholder-shown) + label,
+    select:valid + label {
+      transform: translateY(-1.2rem) scale(0.85);
+      color: var(--accent);
+    }
+
+    .error-message {
+      color: var(--error);
+      font-size: 0.85rem;
+      margin-top: 0.2rem;
+    }
+
+    button {
+      background-color: var(--accent);
+      color: white;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 1rem;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      text-decoration: none;
+    }
+
+    button:hover {
+      
+      transform: scale(1.05);
+      text-decoration: none;
+    }
+
+    .success-message {
+      color: #4ade80;
+      text-align: center;
+      margin-top: 1.5rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>ElightFit</h1>
+    <p class="subtitle">Create your account to start your fitness journey.</p>
+    <form id="signupForm" novalidate>
+      <div class="form-group" id="group-fullName">
+        <input type="text" id="fullName" name="fullName" placeholder="Full Name" required />
+        <label for="fullName">Full Name</label>
+        <div id="error-fullName" class="error-message"></div>
+      </div>
+
+      <div class="form-group" id="group-email">
+        <input type="email" id="email" name="email" placeholder="Email Address" required />
+        <label for="email">Email Address</label>
+        <div id="error-email" class="error-message"></div>
+      </div>
+
+      <div class="form-group" id="group-phone">
+        <input type="tel" id="phone" name="phone" placeholder="Phone Number" pattern="[0-9]{10}" required />
+        <label for="phone">Phone Number</label>
+        <div id="error-phone" class="error-message"></div>
+      </div>
+
+      <div class="form-group" id="group-gender">
+        <select id="gender" name="gender" required>
+          <option value="" disabled selected hidden></option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+        <label for="gender">Gender</label>
+        <div id="error-gender" class="error-message"></div>
+      </div>
+
+      <div class="form-group" id="group-password">
+        <input type="password" id="password" name="password" placeholder="Password" required minlength="8" />
+        <label for="password">Password</label>
+        <div id="error-password" class="error-message"></div>
+      </div>
+
+      <div class="form-group" id="group-confirmPassword">
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required minlength="8" />
+        <label for="confirmPassword">Confirm Password</label>
+        <div id="error-confirmPassword" class="error-message"></div>
+      </div>
+
+      <button type="submit"><a href="index.html" style="text-decoration: none;">Create Account</a></button>
+    </form>
+    <div id="successMessage" class="success-message">Your account has been created successfully!</div>
+  </main>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      successMessage.style.display = 'none';
+
+      const inputs = form.querySelectorAll('input, select');
+      inputs.forEach(input => {
+        const errorDiv = document.getElementById(`error-${input.id}`);
+        if (errorDiv) errorDiv.textContent = '';
+      });
+
+      let valid = true;
+
+      const validate = (id, condition, message) => {
+        if (!condition) {
+          const error = document.getElementById(`error-${id}`);
+          error.textContent = message;
+          valid = false;
+        }
+      };
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      validate('fullName', form.fullName.value.trim() !== '', 'Full Name is required.');
+      validate('email', emailRegex.test(form.email.value.trim()), 'Valid email is required.');
+      validate('phone', /^[0-9]{10}$/.test(form.phone.value.trim()), 'Enter a 10-digit phone number.');
+      validate('gender', form.gender.value !== '', 'Please select a gender.');
+      validate('password', form.password.value.length >= 8, 'Password must be at least 8 characters.');
+      validate('confirmPassword', form.confirmPassword.value === form.password.value, 'Passwords do not match.');
+
+      if (valid) {
+        form.reset();
+        successMessage.style.display = 'block';
+
+        // Redirect after 2 seconds
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition and Wellness Coaching - EliteFit Gym</title>
+    <style>
+        :root {
+            --color-bg: #f0f4ff; /* Light blue background */
+            --color-text: #374151; /* Dark text color */
+            --color-accent: #007BFF; /* Primary blue color */
+            --color-accent-hover: #0056b3; /* Darker blue for hover */
+            --color-card-bg: #ffffff; /* White card background */
+            --border-radius: 0.75rem;
+            --transition-speed: 0.3s;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --max-container-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--color-bg);
+            font-family: var(--font-body);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--color-card-bg);
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: var(--max-container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background-color: var(--color-accent);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin: 0 0 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin: 0 0 2rem;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--color-accent);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color var(--transition-speed);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-accent);
+            color: white;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        @media (min-width: 768px) {
+            .features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .feature-card {
+            background: var(--color-card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .feature-card img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 1rem;
+            color: var(--color-accent);
+        }
+
+        .feature-card p {
+            margin: 0 0 1.5rem;
+        }
+
+        .food-nutrition {
+            background: var(--color-card-bg);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .food-nutrition h2 {
+            color: var(--color-accent);
+        }
+
+        .food-item {
+            margin: 1rem 0;
+        }
+
+        .testimonials {
+            background: var(--color-card-bg);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .testimonial {
+            margin: 1rem 0;
+            font-style: italic;
+        }
+
+        footer {
+            background: var(--color-card-bg);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>EliteFit Gym</h1>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Nutrition and Wellness Coaching</h1>
+        <p>Transform your health with personalized nutrition and wellness plans!</p>
+        <button class="btn-primary"><a href="https://www.amazon.com/" style="text-decoration: none;">Get Started</a></button>
+    </div>
+</section>
+
+<section class="features container">
+    <article class="feature-card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.pHslCEVx5WmVxXNEe3fJWQHaE7?rs=1&pid=ImgDetMain" alt="Personalized Nutrition Plans">
+        <h3>Personalized Nutrition Plans</h3>
+        <p>Receive tailored meal plans that fit your lifestyle and dietary needs.</p>
+    </article>
+    <article class="feature-card">
+        <img src="https://embarkbusinesscoaching.in/wp-content/uploads/2020/05/Untitled-design-9.jpg" alt="One-on-One Coaching">
+        <h3>One-on-One Coaching</h3>
+        <p>Work directly with our certified nutritionists for personalized guidance.</p>
+    </article>
+    <article class="feature-card">
+        <img src="https://th.bing.com/th/id/OIP.KcmaXaFNUBJdQkQ429lBDQHaE8?w=254&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Group Workshops">
+        <h3>Group Workshops</h3>
+        <p>Join our interactive workshops to learn about nutrition and wellness.</p>
+    </article>
+    <article class="feature-card">
+        <img src="https://www.natural-alternative.co.uk/wp-content/uploads/2017/11/company-wosp-top-1024x684.jpg" alt="Progress Tracking">
+        <h3>Progress Tracking</h3>
+        <p>Monitor your progress with regular check-ins and adjustments to your plan.</p>
+    </article>
+    <article class="feature-card">
+        <img src="https://domf5oio6qrcr.cloudfront.net/medialibrary/11396/cb91e012-a635-4b41-a59a-8b23c836423d.jpg" alt="Healthy Recipes">
+        <h3>Healthy Recipes</h3>
+        <p>Access a library of healthy recipes to keep your meals exciting.</p>
+    </article>
+    <article class="feature-card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.hT6fNrj174PQIM4Oq9nnmwHaEJ?rs=1&pid=ImgDetMain" alt="Supportive Community">
+        <h3>Supportive Community</h3>
+        <p>Join a community of like-minded individuals for motivation and support.</p>
+    </article>
+</section>
+
+<section class="food-nutrition container">
+    <h2>Nutritional Benefits of Key Foods</h2>
+    <div class="food-item">
+        <h3>Leafy Greens</h3>
+        <img src="https://th.bing.com/th/id/OIP.GxfrBXqHQolHhOsRk3IJNgHaE8?o=7rm=3&rs=1&pid=ImgDetMain" alt="Leafy Greens">
+        <p>Rich in vitamins A, C, and K, leafy greens like spinach and kale support overall health and are low in calories.</p>
+    </div>
+    <div class="food-item">
+        <h3>Lean Proteins</h3>
+        <img src="https://tse4.mm.bing.net/th/id/OIP.baApPihxRHYETA3RTTkZ8QHaEt?rs=1&pid=ImgDetMain" alt="Lean Proteins">
+        <p>Chicken, turkey, and legumes provide essential amino acids for muscle repair and growth.</p>
+    </div>
+    <div class="food-item">
+        <h3>Whole Grains</h3>
+        <img src="https://tse1.mm.bing.net/th/id/OIP.llTF-y5BU9FhKOj6Voom3QHaE8?rs=1&pid=ImgDetMain" alt="Whole Grains">
+        <p>Brown rice, quinoa, and oats are excellent sources of fiber, which aids digestion and keeps you full longer.</p>
+    </div>
+    <div class="food-item">
+        <h3>Fruits</h3>
+        <img src="https://www.collinsdictionary.com/images/full/fruit_163436567.jpg?version=4.0.139" alt="Fruits">
+        <p>Fruits like berries, oranges, and apples are packed with antioxidants and vitamins that boost immunity.</p>
+    </div>
+    <div class="food-item">
+        <h3>Nuts and Seeds</h3>
+        <img src="https://tse3.mm.bing.net/th/id/OIP.E2dHljynek9hF1p0bxibFgHaE8?rs=1&pid=ImgDetMains" alt="Nuts and Seeds">
+        <p>Almonds, walnuts, and chia seeds provide healthy fats, protein, and fiber, promoting heart health.</p>
+    </div>
+</section>
+
+<section class="testimonials">
+    <h2>What Our Clients Say</h2>
+    <div class="testimonial">
+        "The nutrition coaching has changed my life! I feel healthier and more energetic."
+    </div>
+    <div class="testimonial">
+        "I love the personalized approach. My coach really understands my needs."
+    </div>
+    <div class="testimonial">
+        "The group workshops are fun and informative. I've learned so much!"
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2023 EliteFit Gym. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

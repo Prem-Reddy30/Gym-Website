@@ -1,0 +1,15 @@
+{
+  "name": "gym-site-static",
+  "version": "1.0.0",
+  "description": "Static version of the Gym Site project.",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve . -l 3000",
+    "setup": "npm install && npm start"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+} 
